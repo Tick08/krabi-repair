@@ -227,6 +227,19 @@ dialog.sum::backdrop { background: rgba(5,26,36,.55); backdrop-filter: blur(2px)
 .itext { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
 .iact { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
 </style>
+<style>
+:root { --info: #1f6fb2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --info: #6cb2ec; } }
+:root[data-theme="dark"] { --info: #6cb2ec; }
+.pill.info { color: var(--info); background: color-mix(in srgb, var(--info) 14%, transparent); }
+.bkpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; }
+.bk { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 16px; display: flex; flex-direction: column; }
+.bk .bl { font-size: 13px; color: var(--muted); } .bk b { font-family: var(--display); font-size: 24px; line-height: 1.25; } .bk .bs { font-size: 12.5px; color: var(--muted); }
+.up { color: var(--bad); font-weight: 700; }
+.chip .cnt { font-weight: 700; margin-left: 4px; }
+.bnote { font-size: 13.5px; color: var(--muted); margin: 0; line-height: 1.7; }
+.bnote b { color: var(--ink); }
+</style>
 <div class="band">
   <div class="wrap">
     <div class="hrow">
@@ -267,6 +280,7 @@ dialog.sum::backdrop { background: rgba(5,26,36,.55); backdrop-filter: blur(2px)
       <button class="tab" role="tab" id="t-overview" data-tab="overview" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>ภาพรวม</span></button>
       <button class="tab" role="tab" id="t-month" data-tab="month" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>เทียบรายเดือน</span></button>
       <button class="tab" role="tab" id="t-insight" data-tab="insight" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>ชุดวิเคราะห์</span></button>
+      <button class="tab" role="tab" id="t-burst" data-tab="burst" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h7v6H3zM14 9h7v6h-7z"/><path d="M10 12h4"/><path d="M12 4v3M9.5 5l1 2M14.5 5l-1 2"/></svg><span>จุดท่อแตกซ้ำ</span><span class="badge" id="b-burst"></span></button>
       <button class="tab" role="tab" id="t-teams" data-tab="teams" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg><span>ทีมซ่อม</span></button>
       <button class="tab" role="tab" id="t-area" data-tab="area" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>พื้นที่และประเภทงาน</span></button>
       <button class="tab" role="tab" id="t-hot" data-tab="hot" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><span>จุดเสี่ยง (หมู่/ซอย)</span><span class="badge" id="b-hot"></span></button>
@@ -341,6 +355,45 @@ dialog.sum::backdrop { background: rgba(5,26,36,.55); backdrop-filter: blur(2px)
     <div class="iexec" id="i-exec"></div>
     <div class="igrid" id="i-grid"></div>
     <p class="mnote">ชุดวิเคราะห์คำนวณจากข้อมูลในทะเบียนอัตโนมัติด้วยเกณฑ์ที่กำหนดไว้ ใช้เป็นข้อสังเกตเบื้องต้น ควรตรวจสอบหน้างานก่อนสั่งการ</p>
+  </section>
+
+  <section class="panel-sec" id="burst" role="tabpanel" hidden>
+    <div class="mbar">
+      <div class="tools" style="margin:0" role="group" aria-label="ช่วงเวลา"><span class="mnote">ช่วงเวลา</span>
+        <button class="chip" type="button" data-bw="30" aria-pressed="false">30 วัน</button>
+        <button class="chip" type="button" data-bw="60" aria-pressed="false">60 วัน</button>
+        <button class="chip" type="button" data-bw="90" aria-pressed="true">90 วัน</button>
+        <button class="chip" type="button" data-bw="0" aria-pressed="false">ทั้งหมด</button>
+      </div>
+      <button class="btn-share" id="b-share" type="button"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>ส่งรายการเข้า LINE</button>
+    </div>
+    <div class="bkpi" id="b-kpi"></div>
+    <div class="card">
+      <h2>พื้นที่ที่ท่อแตกซ้ำ เรียงตามความเร่งด่วน</h2>
+      <p class="note">นับเฉพาะงานท่อแตกรั่ว 2 นิ้วลงมา และท่อเมนเกิน 2 นิ้ว ตามหมู่/ซอย/ถนนที่บันทึกในทะเบียน ส่วนสีเข้มท้ายแท่งคือท่อเมน</p>
+      <div class="legend"><span><i style="background:var(--bad)"></i>เปลี่ยนท่อเมน</span><span><i style="background:var(--warn)"></i>เปลี่ยนท่อบริการ/ท่อในซอย</span><span><i style="background:var(--hz-pipe)"></i>ตรวจแรงดัน</span><span><i style="background:var(--cmp-b)"></i>เฝ้าระวัง</span></div>
+      <div class="chart" id="c-burst"></div>
+    </div>
+    <div class="card">
+      <div class="hotbar"><h2>รายการจุดท่อแตกซ้ำและข้อเสนอ</h2><span class="count" id="b-count"></span></div>
+      <div class="tools" role="group" aria-label="กรองตามข้อเสนอ">
+        <button class="chip" type="button" data-bc="" aria-pressed="true">ทั้งหมด<span class="cnt"></span></button>
+        <button class="chip" type="button" data-bc="main" aria-pressed="false">เปลี่ยนท่อเมน<span class="cnt"></span></button>
+        <button class="chip" type="button" data-bc="service" aria-pressed="false">เปลี่ยนท่อบริการ/ท่อในซอย<span class="cnt"></span></button>
+        <button class="chip" type="button" data-bc="pressure" aria-pressed="false">ตรวจแรงดัน<span class="cnt"></span></button>
+        <button class="chip" type="button" data-bc="watch" aria-pressed="false">เฝ้าระวัง<span class="cnt"></span></button>
+      </div>
+      <div class="scroll tall"><table id="tbl-burst"></table></div>
+    </div>
+    <div class="card">
+      <h2>เกณฑ์ที่ใช้จัดกลุ่ม</h2>
+      <p class="bnote"><b>เปลี่ยนท่อเมน:</b> ท่อเมนเกิน 2 นิ้วแตกในพื้นที่เดียวกันตั้งแต่ 2 ครั้ง<br>
+      <b>เปลี่ยนท่อบริการ/ท่อในซอย:</b> ถนนหรือซอยเดียวกันแตกตั้งแต่ 5 ครั้ง หรือหมู่เดียวกันแตก 5–7 ครั้ง<br>
+      <b>ตรวจแรงดัน/พิจารณาคุมแรงดัน:</b> หมู่เดียวกันแตกตั้งแต่ 8 ครั้ง และเกิดต่อเนื่องตั้งแต่ 2 เดือน ซึ่งมักเป็นการแตกกระจายหลายจุดในพื้นที่ แรงดันอาจสูงเกิน<br>
+      <b>เฝ้าระวัง:</b> แตก 3–4 ครั้ง<br>
+      ▲ คือ 30 วันล่าสุดแตกมากกว่า 30 วันก่อนหน้าเกิน 30%</p>
+      <p class="bnote">เกณฑ์เป็นค่าเริ่มต้นเพื่อคัดกรองจุดที่ควรตรวจหน้างาน ควรให้นายช่างพื้นที่ยืนยันก่อนจัดทำคำขอตั้งงบประมาณ และจะแม่นยำขึ้นเมื่อมีข้อมูลครบ 6–12 เดือน พร้อมพิกัด ชนิดท่อ ขนาดท่อ และสาเหตุ แผนที่จุดท่อแตกจะเพิ่มให้เมื่อกรอกพิกัดครบ</p>
+    </div>
   </section>
 
   <section class="panel-sec" id="teams" role="tabpanel" hidden>
@@ -521,7 +574,7 @@ const boot = (SRC) => {
   const sel = () => ALL.filter((j) => j.day >= state.from && j.day <= state.to && (!state.team || j.tm === state.team) && (!state.tb || j.tb === state.tb));
 
   // ---------- tabs ----------
-  const TABS = ['overview', 'month', 'insight', 'teams', 'area', 'hot', 'open', 'plan'];
+  const TABS = ['overview', 'month', 'insight', 'burst', 'teams', 'area', 'hot', 'open', 'plan'];
   let tab = 'overview';
   const showTab = (t, push) => {
     if (!TABS.includes(t)) t = 'overview';
@@ -1143,6 +1196,114 @@ const boot = (SRC) => {
   }
   $('i-share').addEventListener('click', () => { $('sum-text').value = insightText(); $('sum-ok').textContent = ''; const dg = $('sum-dlg'); if (dg.showModal) dg.showModal(); else dg.setAttribute('open', ''); });
 
+  // ---------- repeat pipe bursts ----------
+  const BURST = new Set(['P', 'M']);
+  const bState = { win: 90, cls: '' };
+  const CLS = {
+    main: { label: 'พิจารณาเปลี่ยนท่อเมน', pill: 'bad', act: 'สำรวจสภาพท่อเมน ตรวจอายุและชนิดท่อจาก GIS แล้วจัดเข้าแผนงบเปลี่ยนท่อ' },
+    service: { label: 'เปลี่ยนท่อบริการ/ท่อในซอย', pill: 'warn', act: 'เปลี่ยนท่อบริการและข้อต่อทั้งช่วงถนนหรือซอย แทนการซ่อมทีละจุด' },
+    pressure: { label: 'ตรวจแรงดัน/พิจารณาคุมแรงดัน', pill: 'info', act: 'ติดตั้ง Logger วัดแรงดันกลางคืน พิจารณาวาล์วลดแรงดัน (PRV) หรือลดแรงดันช่วงกลางคืน' },
+    watch: { label: 'เฝ้าระวัง', pill: 'mute', act: 'ติดตามต่อ 1–2 เดือน' },
+  };
+  document.querySelectorAll('[data-bw]').forEach((b) => b.addEventListener('click', () => { bState.win = +b.dataset.bw; document.querySelectorAll('[data-bw]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); }));
+  document.querySelectorAll('[data-bc]').forEach((b) => b.addEventListener('click', () => { bState.cls = b.dataset.bc; document.querySelectorAll('[data-bc]').forEach((x) => x.setAttribute('aria-pressed', String(x === b))); render(); }));
+
+  function burstZones() {
+    const base = baseSel(); const from = bState.win ? LAST - bState.win + 1 : FIRST;
+    const all = base.filter((j) => j.day >= from); const bs = all.filter((j) => BURST.has(j.tp));
+    const months = [...new Set(bs.map((j) => mKey(j.day)))].sort((a, b) => a - b);
+    const m = new Map();
+    bs.forEach((j) => {
+      if (!j.zone) return; const k = j.tb + '|' + j.zone;
+      const z = m.get(k) || { k, zone: j.zone, tb: j.tb, n: 0, n30: 0, p30: 0, mains: 0, open: 0, rep: 0, last: 0, mon: {}, pipes: {} };
+      z.n++; if (j.day > LAST - 30) z.n30++; else if (j.day > LAST - 60) z.p30++;
+      if (j.tp === 'M') z.mains++; if (!j.done) z.open++; if (j.rep) z.rep++;
+      z.last = Math.max(z.last, j.day); const mk = mKey(j.day); z.mon[mk] = (z.mon[mk] || 0) + 1;
+      if (j.pipe) z.pipes[j.pipe] = (z.pipes[j.pipe] || 0) + 1;
+      m.set(k, z);
+    });
+    const zs = [...m.values()].map((z) => {
+      const nm = Object.keys(z.mon).length; const area = /^ม\.\d/.test(z.zone);
+      let c = '';
+      if (z.mains >= 2) c = 'main';
+      else if (!area && z.n >= 5) c = 'service';
+      else if (area && z.n >= 8 && nm >= 2) c = 'pressure';
+      else if (area && z.n >= 5) c = 'service';
+      else if (z.n >= 3) c = 'watch';
+      const trend = z.p30 ? (z.n30 - z.p30) / z.p30 : (z.n30 ? 1 : 0);
+      return { ...z, nm, area, c, trend, score: z.n + 3 * z.mains + 2 * (nm - 1) + (trend > .3 ? 2 : 0) };
+    }).filter((z) => z.c).sort((a, b) => b.score - a.score || b.n - a.n);
+    return { all, bs, zs, months, noZone: bs.filter((j) => !j.zone).length, pipeKnown: bs.filter((j) => j.pipe).length };
+  }
+
+  function burstChart(list) {
+    const box = $('c-burst'); const W = box.clientWidth; if (!W) return;
+    const items = list.slice(0, 15); if (!items.length) return empty(box);
+    const rh = 28, H = items.length * rh + 6; const s = svgBox(box, W, H); const tp = tip(box);
+    const name = (z) => z.zone + ' ต.' + TBN[z.tb];
+    const lw = Math.min(W * .45, measure(s, items.map(name)) + 12); const iw = Math.max(40, W - lw - 44);
+    const mx = Math.max(...items.map((z) => z.n));
+    const col = { main: 'var(--bad)', service: 'var(--warn)', pressure: 'var(--hz-pipe)', watch: 'var(--cmp-b)' };
+    items.forEach((z, i) => {
+      const g = sv('g', { transform: `translate(0,${i * rh})` });
+      g.appendChild(sv('text', { x: lw - 8, y: rh / 2 + 4, 'text-anchor': 'end', 'font-size': 12.5, style: 'fill:var(--ink)' }, name(z)));
+      const ws = (z.n - z.mains) / mx * iw, wm = z.mains / mx * iw;
+      g.appendChild(sv('rect', { x: lw, y: 6, width: Math.max(1, ws), height: rh - 12, rx: 3, style: 'fill:' + col[z.c] }));
+      if (z.mains) g.appendChild(sv('rect', { x: lw + ws + 1, y: 6, width: Math.max(2, wm), height: rh - 12, rx: 3, style: 'fill:var(--ink);opacity:.75' }));
+      g.appendChild(sv('text', { x: lw + ws + wm + 6, y: rh / 2 + 4, 'font-size': 12.5, 'font-weight': 600, style: 'fill:var(--ink)' }, String(z.n)));
+      const hit = sv('rect', { x: 0, y: 0, width: W, height: rh, fill: 'transparent' });
+      hit.addEventListener('mousemove', (ev) => tp.show(ev, name(z), [[col[z.c], CLS[z.c].label, ''], [null, 'ท่อแตกทั้งหมด', z.n + ' ครั้ง'], [null, 'ท่อเมน', z.mains + ' ครั้ง'], [null, 'เกิดใน', z.nm + ' เดือน'], [null, '30 วันล่าสุด', z.n30 + ' ครั้ง']]));
+      hit.addEventListener('mouseleave', () => tp.hide()); g.appendChild(hit); s.appendChild(g);
+    });
+  }
+
+  let lastBurst = null;
+  function burstTab() {
+    const r = burstZones(); lastBurst = r;
+    const cnt = { main: 0, service: 0, pressure: 0, watch: 0 }; r.zs.forEach((z) => cnt[z.c]++);
+    $('b-kpi').replaceChildren(...[
+      ['ท่อแตก/รั่วในช่วงที่เลือก', fmt(r.bs.length) + ' งาน', pct(r.all.length ? r.bs.length / r.all.length : 0) + ' ของงานทั้งหมด'],
+      ['ท่อเมนเกิน 2 นิ้ว', fmt(r.bs.filter((j) => j.tp === 'M').length) + ' งาน', 'ที่เหลือเป็นท่อ 2 นิ้วลงมา'],
+      ['จุดที่ต้องดำเนินการ', fmt(cnt.main + cnt.service + cnt.pressure) + ' จุด', 'เฝ้าระวังอีก ' + fmt(cnt.watch) + ' จุด'],
+      ['กรอกชนิดท่อแล้ว', pct(r.bs.length ? r.pipeKnown / r.bs.length : 0), 'ไม่ระบุหมู่/ซอย ' + fmt(r.noZone) + ' งาน'],
+    ].map(([l, v, s]) => { const d = el('div', { class: 'bk' }); d.append(el('span', { class: 'bl' }, l), el('b', {}, v), el('span', { class: 'bs' }, s)); return d; }));
+    document.querySelectorAll('[data-bc]').forEach((b) => { const k = b.dataset.bc; const n = k ? cnt[k] : r.zs.length; b.querySelector('.cnt').textContent = n; });
+    const list = r.zs.filter((z) => !bState.cls || z.c === bState.cls);
+    burstChart(list);
+    const head = el('tr'); const H = ['#', 'พื้นที่ (หมู่/ซอย/ถนน)', 'ตำบล', 'ครั้ง', ...r.months.map((k) => mName(k)), '30 วันล่าสุด', 'ท่อเมน', 'ยังไม่ปิด', 'ชนิดท่อที่กรอก', 'ข้อเสนอ'];
+    H.forEach((h, i) => head.appendChild(el('th', i >= 3 && i < H.length - 2 ? { class: 'n' } : {}, h)));
+    const body = el('tbody');
+    list.forEach((z, i) => {
+      const tr = el('tr');
+      tr.append(el('td', {}, String(i + 1)), el('td', {}, z.zone), el('td', {}, TBN[z.tb]), (() => { const t = el('td', { class: 'n' }); t.appendChild(el('b', {}, String(z.n))); return t; })());
+      r.months.forEach((k) => tr.appendChild(el('td', { class: 'n' }, String(z.mon[k] || 0))));
+      const t30 = el('td', { class: 'n' }, String(z.n30)); if (z.trend > .3 && z.n30 >= 2) t30.appendChild(el('span', { class: 'up' }, ' ▲'));
+      tr.append(t30, el('td', { class: 'n' + (z.mains ? ' age bad' : '') }, String(z.mains)), el('td', { class: 'n' }, String(z.open)));
+      tr.appendChild(el('td', {}, Object.entries(z.pipes).map(([p, n]) => p + ' ' + n).join(', ') || '–'));
+      const td = el('td'); td.appendChild(el('span', { class: 'pill ' + CLS[z.c].pill }, CLS[z.c].label)); td.appendChild(el('div', { class: 'vill' }, CLS[z.c].act)); tr.appendChild(td);
+      body.appendChild(tr);
+    });
+    const th = el('thead'); th.appendChild(head); $('tbl-burst').replaceChildren(th, body);
+    $('b-count').textContent = list.length + ' จุด';
+  }
+
+  function burstText() {
+    const r = lastBurst || burstZones(); const L = [];
+    L.push('🔧 จุดท่อแตกซ้ำ กปภ.สาขากระบี่');
+    L.push((bState.win ? bState.win + ' วันล่าสุด' : 'ทั้งหมด') + ' ถึง ' + dLabelY(LAST) + ' · ท่อแตก/รั่ว ' + fmt(r.bs.length) + ' งาน');
+    const scope = [state.team ? 'ทีม ' + TMN[state.team] : '', state.tb ? 'ต.' + TBN[state.tb] : ''].filter(Boolean).join(' '); if (scope) L.push('เฉพาะ ' + scope);
+    ['main', 'service', 'pressure'].forEach((c) => {
+      const zs = r.zs.filter((z) => z.c === c); if (!zs.length) return;
+      L.push(''); L.push('▶ ' + CLS[c].label + ' (' + zs.length + ' จุด)');
+      zs.slice(0, 8).forEach((z) => L.push('• ' + z.zone + ' ต.' + TBN[z.tb] + ' ' + z.n + ' ครั้ง' + (z.mains ? ' (ท่อเมน ' + z.mains + ')' : '') + ' · ' + z.nm + ' เดือน'));
+      L.push('  ➜ ' + CLS[c].act);
+    });
+    L.push(''); L.push('ขอให้กรอกพิกัดจุดซ่อม ชนิดท่อ และขนาดท่อ ทุกงานท่อแตก เพื่อใช้วิเคราะห์ต่อ');
+    if (/^https?:/.test(location.href)) { L.push(''); L.push('ดูรายละเอียด: ' + location.href.split('#')[0] + '#burst'); }
+    return L.join('\n');
+  }
+  $('b-share').addEventListener('click', () => { $('sum-text').value = burstText(); $('sum-ok').textContent = ''; const dg = $('sum-dlg'); if (dg.showModal) dg.showModal(); else dg.setAttribute('open', ''); });
+
   function render() {
     syncFilters();
     const rows = sel();
@@ -1163,6 +1324,8 @@ const boot = (SRC) => {
     if (tab === 'hot') hotTab(rows);
     if (tab === 'open') openTabs(rows);
     if (tab === 'plan') slaTable(rows);
+    { const bz = burstZones().zs.filter((z) => z.c !== 'watch').length; $('b-burst').textContent = bz ? fmt(bz) : ''; }
+    if (tab === 'burst') burstTab();
     if (tab === 'month') monthTab();
     if (tab === 'insight') insightTab();
   }
