@@ -202,6 +202,31 @@ dialog.sum::backdrop { background: rgba(5,26,36,.55); backdrop-filter: blur(2px)
 </style>
 
 
+<style>
+:root { --cmp-b: #a9bcc5; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --cmp-b: #4d6977; } }
+:root[data-theme="dark"] { --cmp-b: #4d6977; }
+.pill.mute { color: var(--muted); background: var(--soft); }
+.mbar { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: space-between; }
+.mpick { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: var(--muted); }
+.mpick select { font: inherit; font-size: 14.5px; font-weight: 600; padding: 6px 28px 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23587080' fill='none' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center; color: var(--ink); appearance: none; -webkit-appearance: none; }
+.mpick .sw { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+.mnote { font-size: 13.5px; color: var(--muted); margin: 0; }
+.iexec { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 20px; }
+.iexec h2 { font-family: var(--display); font-size: 18px; margin: 0 0 6px; }
+.iexec ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.iexec .act, .iact { color: var(--brand); font-weight: 600; }
+.igrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; }
+.icard { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; border-top: 4px solid var(--line); }
+.icard.bad { border-top-color: var(--bad); } .icard.warn { border-top-color: var(--warn); } .icard.ok { border-top-color: var(--ok); }
+.icard h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--muted); }
+.ibig { font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1.2; }
+.icard.bad .ibig { color: var(--bad); } .icard.warn .ibig { color: var(--warn); } .icard.ok .ibig { color: var(--ok); }
+.isub { font-size: 13.5px; color: var(--muted); }
+.ilist { margin: 6px 0 0; padding-left: 18px; font-size: 14px; display: flex; flex-direction: column; gap: 2px; }
+.itext { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
+.iact { margin: 6px 0 0; font-size: 14px; line-height: 1.6; }
+</style>
 <div class="band">
   <div class="wrap">
     <div class="hrow">
@@ -228,6 +253,7 @@ dialog.sum::backdrop { background: rgba(5,26,36,.55); backdrop-filter: blur(2px)
 <div class="toolbar">
   <div class="wrap filters" role="group" aria-label="ตัวกรองข้อมูล">
     <div class="fgroup"><label for="f-from">ตั้งแต่</label><select id="f-from"></select><label for="f-to">ถึง</label><select id="f-to"></select></div>
+    <div class="fgroup"><label for="f-month">เดือน</label><select id="f-month"></select></div>
     <div class="fgroup"><label for="f-team">ทีม</label><select id="f-team"></select></div>
     <div class="fgroup"><label for="f-tb">ตำบล</label><select id="f-tb"></select></div>
     <button class="btn-reset" id="reset" type="button">ล้างตัวกรอง</button>
@@ -239,6 +265,8 @@ dialog.sum::backdrop { background: rgba(5,26,36,.55); backdrop-filter: blur(2px)
   <div class="wrap">
     <nav class="tabs" role="tablist" aria-label="หมวดข้อมูล">
       <button class="tab" role="tab" id="t-overview" data-tab="overview" aria-selected="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>ภาพรวม</span></button>
+      <button class="tab" role="tab" id="t-month" data-tab="month" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>เทียบรายเดือน</span></button>
+      <button class="tab" role="tab" id="t-insight" data-tab="insight" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg><span>ชุดวิเคราะห์</span></button>
       <button class="tab" role="tab" id="t-teams" data-tab="teams" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.2c2.9.3 5 2.6 5 5.8"/></svg><span>ทีมซ่อม</span></button>
       <button class="tab" role="tab" id="t-area" data-tab="area" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>พื้นที่และประเภทงาน</span></button>
       <button class="tab" role="tab" id="t-hot" data-tab="hot" aria-selected="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><span>จุดเสี่ยง (หมู่/ซอย)</span><span class="badge" id="b-hot"></span></button>
@@ -269,6 +297,50 @@ dialog.sum::backdrop { background: rgba(5,26,36,.55); backdrop-filter: blur(2px)
       </div>
     </div>
     <div class="find" id="finding"><b>ข้อค้นพบสำคัญ:</b> งานที่เพิ่งรับแจ้งถูกปิดเร็ว แต่งานค้างเก่าไม่มีการย้อนกลับมาปิดในทะเบียน ตัวเลขงานค้างจึงรวมทั้งงานที่ค้างจริงและงานที่ซ่อมแล้วแต่ยังไม่ได้บันทึก ควรให้ทุกทีมยืนยันสถานะงานค้างทั้งหมดก่อนใช้ตัวเลขประเมินผล</div>
+  </section>
+
+  <section class="panel-sec" id="month" role="tabpanel" hidden>
+    <div class="mbar"><div class="mpick"><span class="sw" style="background:var(--brand)"></span><label for="m-a">เดือนที่ดู</label><select id="m-a"></select><span class="sw" style="background:var(--cmp-b)"></span><label for="m-b">เทียบกับ</label><select id="m-b"></select></div><p class="mnote">ขอบเขต: <b id="m-scope"></b> · ใช้ตัวกรองทีมและตำบลด้านบน (ไม่ใช้ช่วงวันที่)</p></div>
+    <p class="mnote" id="m-note"></p>
+    <div class="grid2">
+      <div class="card">
+        <h2>ตัวชี้วัดเทียบรายเดือน</h2>
+        <p class="note">ตัวเลขต่อวันใช้เทียบเมื่อเดือนมีจำนวนวันไม่เท่ากัน สีเขียวคือดีขึ้น สีแดงคือแย่ลง</p>
+        <div class="scroll"><table id="tbl-month"></table></div>
+      </div>
+      <div class="card">
+        <h2>แนวโน้มรายเดือน</h2>
+        <p class="note">แท่งเขียวคือปิดแล้ว แท่งแดงคือยังไม่ปิด ใต้แท่งคืออัตราปิดงานและค่าเฉลี่ยต่อวัน</p>
+        <div class="chart" id="c-mtrend"></div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>ประเภทงาน (งานต่อวัน)</h2>
+        <div class="legend"><span><i style="background:var(--brand)"></i><span class="lg-a"></span></span><span><i style="background:var(--cmp-b)"></i><span class="lg-b"></span></span></div>
+        <p class="note">ตัวเลขในวงเล็บคือการเปลี่ยนแปลงต่อวัน แดงคือเพิ่มขึ้น เขียวคือลดลง</p>
+        <div class="chart" id="c-mtype"></div>
+      </div>
+      <div class="card">
+        <h2>ตำบล (งานต่อวัน)</h2>
+        <div class="legend"><span><i style="background:var(--brand)"></i><span class="lg-a"></span></span><span><i style="background:var(--cmp-b)"></i><span class="lg-b"></span></span></div>
+        <p class="note">เฉพาะตำบลที่มีงานรวมตั้งแต่ 3 งาน</p>
+        <div class="chart" id="c-mtb"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>ทีมซ่อมเทียบรายเดือน</h2>
+      <p class="note">อัตราปิดงานคิดจากงานที่รับแจ้งในเดือนนั้น</p>
+      <div class="scroll"><table id="tbl-mteam"></table></div>
+    </div>
+  </section>
+
+  <section class="panel-sec" id="insight" role="tabpanel" hidden>
+    <div class="mbar"><div class="mpick"><span class="sw" style="background:var(--brand)"></span><label for="i-a">เดือนที่ดู</label><select id="i-a"></select><span class="sw" style="background:var(--cmp-b)"></span><label for="i-b">เทียบกับ</label><select id="i-b"></select></div><button class="btn-share" id="i-share" type="button"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>ส่งบทวิเคราะห์เข้า LINE</button></div>
+    <p class="mnote" id="i-scope"></p>
+    <div class="iexec" id="i-exec"></div>
+    <div class="igrid" id="i-grid"></div>
+    <p class="mnote">ชุดวิเคราะห์คำนวณจากข้อมูลในทะเบียนอัตโนมัติด้วยเกณฑ์ที่กำหนดไว้ ใช้เป็นข้อสังเกตเบื้องต้น ควรตรวจสอบหน้างานก่อนสั่งการ</p>
   </section>
 
   <section class="panel-sec" id="teams" role="tabpanel" hidden>
@@ -435,7 +507,12 @@ const boot = (SRC) => {
   fill($('f-team'), [['', 'ทุกทีม'], ...teams.map((t) => [t, TMN[t]])]);
   const tbs = Object.entries(ALL.reduce((m, j) => (m[j.tb] = (m[j.tb] || 0) + 1, m), {})).sort((a, b) => b[1] - a[1]).map(([k]) => k);
   fill($('f-tb'), [['', 'ทุกตำบล'], ...tbs.map((t) => [t, TBN[t]])]);
-  const syncFilters = () => { $('f-from').value = state.from; $('f-to').value = state.to; $('f-team').value = state.team; $('f-tb').value = state.tb; };
+  const MK = (d) => { const x = new Date(d * 864e5); return x.getUTCFullYear() * 12 + x.getUTCMonth(); };
+  const MLIST = [...new Set(ALL.map((j) => MK(j.day)))].sort((a, b) => b - a);
+  const MRANGE = (k) => [Math.max(FIRST, Date.UTC(Math.floor(k / 12), k % 12, 1) / 864e5), Math.min(LAST, Date.UTC(Math.floor(k / 12), k % 12 + 1, 0) / 864e5)];
+  fill($('f-month'), [['', 'ทุกเดือน'], ...MLIST.map((k) => [k, TM[k % 12] + ' ' + (Math.floor(k / 12) + 543)])]);
+  $('f-month').addEventListener('change', (e) => { const v = e.target.value; if (!v) { state.from = FIRST; state.to = LAST; } else { [state.from, state.to] = MRANGE(+v); } render(); });
+  const syncFilters = () => { $('f-from').value = state.from; $('f-to').value = state.to; $('f-team').value = state.team; $('f-tb').value = state.tb; const mk = MLIST.find((k) => { const r = MRANGE(k); return r[0] === state.from && r[1] === state.to; }); $('f-month').value = mk != null ? mk : (state.from === FIRST && state.to === LAST ? '' : ''); };
   $('f-from').addEventListener('change', (e) => { state.from = +e.target.value; if (state.from > state.to) state.to = state.from; render(); });
   $('f-to').addEventListener('change', (e) => { state.to = +e.target.value; if (state.to < state.from) state.from = state.to; render(); });
   $('f-team').addEventListener('change', (e) => { state.team = e.target.value; render(); });
@@ -444,7 +521,7 @@ const boot = (SRC) => {
   const sel = () => ALL.filter((j) => j.day >= state.from && j.day <= state.to && (!state.team || j.tm === state.team) && (!state.tb || j.tb === state.tb));
 
   // ---------- tabs ----------
-  const TABS = ['overview', 'teams', 'area', 'hot', 'open', 'plan'];
+  const TABS = ['overview', 'month', 'insight', 'teams', 'area', 'hot', 'open', 'plan'];
   let tab = 'overview';
   const showTab = (t, push) => {
     if (!TABS.includes(t)) t = 'overview';
@@ -819,6 +896,253 @@ const boot = (SRC) => {
   // ---------- render ----------
   const legend = () => $('age-legend').replaceChildren(...AGES.map(([l, , , c]) => { const s = el('span'); const i = el('i'); i.style.background = c; s.append(i, l); return s; }));
   legend();
+  // ---------- monthly comparison & analysis ----------
+  const mKey = (d) => { const x = dOf(d); return x.getUTCFullYear() * 12 + x.getUTCMonth(); };
+  const mStart = (k) => Date.UTC(Math.floor(k / 12), k % 12, 1) / 864e5;
+  const mEnd = (k) => Date.UTC(Math.floor(k / 12), k % 12 + 1, 0) / 864e5;
+  const mName = (k) => TM[k % 12] + ' ' + (Math.floor(k / 12) + 543);
+  const MONTHS = [...new Set(ALL.map((j) => mKey(j.day)))].sort((a, b) => a - b);
+  const mSpan = (k) => { const a = Math.max(FIRST, mStart(k)), b = Math.min(LAST, mEnd(k)); return { a, b, n: Math.max(1, b - a + 1), full: a === mStart(k) && b === mEnd(k) }; };
+  const mState = { a: MONTHS[MONTHS.length - 1], b: MONTHS.length > 1 ? MONTHS[MONTHS.length - 2] : MONTHS[0] };
+  const PRO = new Set(['A', 'S', 'D']);
+  const WD = ['อา.', 'จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.'];
+  const baseSel = () => ALL.filter((j) => (!state.team || j.tm === state.team) && (!state.tb || j.tb === state.tb));
+  const inMonth = (rows, k) => rows.filter((j) => mKey(j.day) === k);
+  function mStats(rows, k) {
+    const sp = mSpan(k); const open = rows.filter((j) => !j.done); const aged = rows.filter((j) => j.age > 3);
+    return {
+      k, sp, t: rows.length, pd: rows.length / sp.n, d: rows.length - open.length, rate: aged.length ? aged.filter((j) => j.done).length / aged.length : 0,
+      o: open.length, o7: open.filter((j) => j.age > 7).length,
+      sup: rows.filter((j) => SUP.has(j.tp)).length, mains: rows.filter((j) => j.tp === 'M').length, pipe: rows.filter((j) => j.tp === 'P').length,
+      rep: rows.filter((j) => j.rep).length, pro: rows.filter((j) => PRO.has(j.ch)).length,
+    };
+  }
+  const chg = (a, b) => (b ? (a - b) / b : (a ? 1 : 0));
+  const sgn = (x, dp = 0) => (x > 0 ? '+' : x < 0 ? '−' : '±') + Math.abs(x).toFixed(dp);
+  const pctChg = (x) => sgn(x * 100, 0) + '%';
+  const ppChg = (x) => sgn(x * 100, 1) + ' จุด';
+  const fillMonthSel = (id, val) => { const s = $(id); if (s.options.length !== MONTHS.length) fill(s, MONTHS.slice().reverse().map((k) => [k, mName(k)])); s.value = val; };
+  $('m-a').addEventListener('change', (e) => { mState.a = +e.target.value; render(); });
+  $('m-b').addEventListener('change', (e) => { mState.b = +e.target.value; render(); });
+  $('i-a').addEventListener('change', (e) => { mState.a = +e.target.value; render(); });
+  $('i-b').addEventListener('change', (e) => { mState.b = +e.target.value; render(); });
+
+  function spanNote(st) { return st.sp.full ? 'ทั้งเดือน ' + st.sp.n + ' วัน' : dLabel(st.sp.a) + ' – ' + dLabel(st.sp.b) + ' (' + st.sp.n + ' วัน)'; }
+
+  function monthTable(A, B) {
+    const tb = $('tbl-month');
+    const rows = [
+      ['รับแจ้งทั้งหมด', fmt(A.t), fmt(B.t), null, 0, 'งาน'],
+      ['เฉลี่ยต่อวัน', A.pd.toFixed(1), B.pd.toFixed(1), chg(A.pd, B.pd), -1, 'ใช้เทียบเมื่อจำนวนวันไม่เท่ากัน'],
+      ['อัตราปิดงาน (งานอายุเกิน 3 วัน)', pct(A.rate), pct(B.rate), A.rate - B.rate, 1, 'pp'],
+      ['ยังไม่ปิด (ณ วันนี้)', fmt(A.o), fmt(B.o), null, 0, ''],
+      ['ค้างเกิน 7 วัน (ณ วันนี้)', fmt(A.o7), fmt(B.o7), null, 0, ''],
+      ['ท่อแตกรั่ว ≤2" ต่อวัน', (A.pipe / A.sp.n).toFixed(1), (B.pipe / B.sp.n).toFixed(1), chg(A.pipe / A.sp.n, B.pipe / B.sp.n), -1, ''],
+      ['ท่อเมน >2" ต่อวัน', (A.mains / A.sp.n).toFixed(2), (B.mains / B.sp.n).toFixed(2), chg(A.mains / A.sp.n, B.mains / B.sp.n), -1, ''],
+      ['น้ำไม่ไหล/ไหลอ่อน/ขุ่น ต่อวัน', (A.sup / A.sp.n).toFixed(1), (B.sup / B.sp.n).toFixed(1), chg(A.sup / A.sp.n, B.sup / B.sp.n), -1, ''],
+      ['สัดส่วนแจ้งซ้ำ', pct(A.t ? A.rep / A.t : 0), pct(B.t ? B.rep / B.t : 0), (A.t ? A.rep / A.t : 0) - (B.t ? B.rep / B.t : 0), -1, 'pp'],
+      ['สัดส่วนงานเชิงรุก (ALC/สำรวจ/DPD)', pct(A.t ? A.pro / A.t : 0), pct(B.t ? B.pro / B.t : 0), (A.t ? A.pro / A.t : 0) - (B.t ? B.pro / B.t : 0), 1, 'pp'],
+    ];
+    const head = el('tr'); ['ตัวชี้วัด', mName(A.k), mName(B.k), 'เปลี่ยนแปลง'].forEach((h, i) => head.appendChild(el('th', i ? { class: 'n' } : {}, h)));
+    const body = el('tbody');
+    rows.forEach(([l, a, b, d, good, unit]) => {
+      const tr = el('tr'); const td0 = el('td', {}, l); if (unit && unit !== 'pp' && unit !== 'งาน') { td0.appendChild(el('div', { class: 'vill' }, unit)); }
+      tr.append(td0, el('td', { class: 'n' }, a), el('td', { class: 'n' }, b));
+      const td = el('td', { class: 'n' });
+      if (d == null) td.textContent = '–';
+      else {
+        const txt = unit === 'pp' ? ppChg(d) : pctChg(d);
+        const cls = !good || Math.abs(d) < 0.005 ? '' : (d * good > 0 ? 'ok' : 'bad');
+        td.appendChild(el('span', { class: 'pill ' + (cls || 'mute') }, txt));
+      }
+      tr.appendChild(td); body.appendChild(tr);
+    });
+    const th = el('thead'); th.appendChild(head); tb.replaceChildren(th, body);
+  }
+
+  function monthTrend(rows) {
+    const box = $('c-mtrend'); const W = box.clientWidth; if (!W) return;
+    const ms = MONTHS.map((k) => { const r = inMonth(rows, k); return { k, t: r.length, d: r.filter((j) => j.done).length, n: mSpan(k).n }; });
+    if (!rows.length) return empty(box);
+    const H = 240, m = { l: 36, r: 16, t: 26, b: 40 }, iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const s = svgBox(box, W, H); const tp = tip(box);
+    const mx = Math.max(10, ...ms.map((x) => x.t)); const top = Math.ceil(mx / 50) * 50;
+    const y = (v) => m.t + ih - v / top * ih; const slot = iw / ms.length; const bw = Math.min(90, slot * .56);
+    for (let v = 0; v <= top; v += top / 4) s.append(sv('line', { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), style: 'stroke:var(--line)' }), sv('text', { x: m.l - 6, y: y(v) + 4, 'text-anchor': 'end', 'font-size': 11, style: 'fill:var(--muted)' }, String(v)));
+    ms.forEach((x, i) => {
+      const bx = m.l + i * slot + (slot - bw) / 2;
+      s.append(sv('rect', { x: bx, y: y(x.d), width: bw, height: m.t + ih - y(x.d), rx: 3, style: 'fill:var(--ok)' }));
+      if (x.t > x.d) s.append(sv('rect', { x: bx, y: y(x.t), width: bw, height: y(x.d) - y(x.t), rx: 3, style: 'fill:var(--bad)' }));
+      s.append(sv('text', { x: bx + bw / 2, y: y(x.t) - 8, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, style: 'fill:var(--ink)' }, fmt(x.t)));
+      s.append(sv('text', { x: bx + bw / 2, y: H - 22, 'text-anchor': 'middle', 'font-size': 12.5, style: 'fill:var(--ink)' }, mName(x.k)));
+      s.append(sv('text', { x: bx + bw / 2, y: H - 6, 'text-anchor': 'middle', 'font-size': 11.5, style: 'fill:var(--muted)' }, 'ปิด ' + pct(x.t ? x.d / x.t : 0) + ' · ' + (x.t / x.n).toFixed(1) + '/วัน'));
+      const hit = sv('rect', { x: m.l + i * slot, y: m.t, width: slot, height: ih, fill: 'transparent' });
+      hit.addEventListener('mousemove', (ev) => tp.show(ev, mName(x.k) + ' (' + x.n + ' วัน)', [[null, 'รับแจ้ง', fmt(x.t) + ' งาน'], ['var(--ok)', 'ปิดแล้ว', fmt(x.d)], ['var(--bad)', 'ยังไม่ปิด', fmt(x.t - x.d)], [null, 'เฉลี่ย', (x.t / x.n).toFixed(1) + ' งาน/วัน']]));
+      hit.addEventListener('mouseleave', () => tp.hide()); s.appendChild(hit);
+    });
+  }
+
+  function pairBars(boxId, items, A, B) {
+    const box = $(boxId); const W = box.clientWidth; if (!W) return;
+    if (!items.length) return empty(box);
+    const rh = 34, H = items.length * rh + 4; const s = svgBox(box, W, H); const tp = tip(box);
+    const lw = Math.min(W * .4, measure(s, items.map((i) => i.label)) + 12);
+    const vw = measure(s, ['99.9 (+999%)']) + 12; const iw = Math.max(40, W - lw - vw);
+    const mx = Math.max(...items.map((i) => Math.max(i.a, i.b)), 0.1);
+    items.forEach((it, k) => {
+      const g = sv('g', { transform: `translate(0,${k * rh})` });
+      g.appendChild(sv('text', { x: lw - 8, y: rh / 2 + 4, 'text-anchor': 'end', 'font-size': 12.5, style: 'fill:var(--ink)' }, it.label));
+      g.appendChild(sv('rect', { x: lw, y: 5, width: Math.max(1, it.a / mx * iw), height: 11, rx: 3, style: 'fill:var(--brand)' }));
+      g.appendChild(sv('rect', { x: lw, y: 18, width: Math.max(1, it.b / mx * iw), height: 11, rx: 3, style: 'fill:var(--cmp-b)' }));
+      const d = chg(it.a, it.b); const vt = sv('text', { x: lw + Math.max(it.a, it.b) / mx * iw + 6, y: rh / 2 + 4, 'font-size': 12, style: 'fill:var(--muted)' }, it.a.toFixed(it.dp ?? 1) + ' ');
+      if (it.b || it.a) vt.appendChild(sv('tspan', { style: 'fill:' + (Math.abs(d) < .05 ? 'var(--muted)' : d > 0 ? 'var(--bad)' : 'var(--ok)') + ';font-weight:600' }, '(' + pctChg(d) + ')'));
+      g.appendChild(vt);
+      const hit = sv('rect', { x: 0, y: 0, width: W, height: rh, fill: 'transparent' });
+      hit.addEventListener('mousemove', (ev) => tp.show(ev, it.label, [['var(--brand)', mName(A.k), it.a.toFixed(2) + ' งาน/วัน (' + fmt(it.ta) + ')'], ['var(--cmp-b)', mName(B.k), it.b.toFixed(2) + ' งาน/วัน (' + fmt(it.tb) + ')']]));
+      hit.addEventListener('mouseleave', () => tp.hide()); g.appendChild(hit); s.appendChild(g);
+    });
+  }
+
+  function cmpItems(ra, rb, A, B, key, name, min = 1) {
+    const ga = new Map(group(ra, key).map((g) => [g.k, g])), gb = new Map(group(rb, key).map((g) => [g.k, g]));
+    const keys = [...new Set([...ga.keys(), ...gb.keys()])];
+    return keys.map((k) => { const a = ga.get(k) || { t: 0, d: 0, o: 0, o7: 0 }, b = gb.get(k) || { t: 0, d: 0, o: 0, o7: 0 }; return { k, label: name(k), ta: a.t, tb: b.t, a: a.t / A.sp.n, b: b.t / B.sp.n, ra: a.t ? a.d / a.t : 0, rb: b.t ? b.d / b.t : 0, oa: a.o, o7a: a.o7, o7b: b.o7 }; })
+      .filter((x) => x.ta + x.tb >= min).sort((x, y) => y.ta - x.ta || y.tb - x.tb);
+  }
+
+  function monthTeams(ra, rb, A, B) {
+    const items = cmpItems(ra, rb, A, B, (j) => j.tm, (k) => TMN[k]);
+    const head = el('tr'); ['ทีม', 'รับแจ้ง ' + mName(A.k), 'รับแจ้ง ' + mName(B.k), 'ปิดงาน ' + mName(A.k), 'ปิดงาน ' + mName(B.k), 'ค้าง >7 วัน (' + mName(A.k) + ')'].forEach((h, i) => head.appendChild(el('th', i ? { class: 'n' } : {}, h)));
+    const body = el('tbody');
+    items.forEach((x) => {
+      const tr = el('tr'); tr.append(el('td', {}, x.label), el('td', { class: 'n' }, fmt(x.ta)), el('td', { class: 'n' }, fmt(x.tb)));
+      const d = x.ra - x.rb; const td = el('td', { class: 'n' }, pct(x.ra) + ' '); if (x.tb && x.ta) td.appendChild(el('span', { class: 'pill ' + (Math.abs(d) < .005 ? 'mute' : d > 0 ? 'ok' : 'bad') }, ppChg(d)));
+      tr.append(td, el('td', { class: 'n' }, pct(x.rb)), el('td', { class: 'n' + (x.o7a ? ' age bad' : '') }, fmt(x.o7a)));
+      body.appendChild(tr);
+    });
+    const th = el('thead'); th.appendChild(head); $('tbl-mteam').replaceChildren(th, body);
+  }
+
+  function monthTab() {
+    fillMonthSel('m-a', mState.a); fillMonthSel('m-b', mState.b);
+    const base = baseSel(); const ra = inMonth(base, mState.a), rb = inMonth(base, mState.b);
+    const A = mStats(ra, mState.a), B = mStats(rb, mState.b);
+    $('m-note').textContent = mName(A.k) + ': ' + spanNote(A) + ' · ' + mName(B.k) + ': ' + spanNote(B) + (A.sp.n !== B.sp.n ? ' · จำนวนวันไม่เท่ากัน ใช้ค่าเฉลี่ยต่อวันในการเทียบ' : '');
+    $('m-scope').textContent = [state.team ? 'ทีม ' + TMN[state.team] : '', state.tb ? 'ต.' + TBN[state.tb] : ''].filter(Boolean).join(' ') || 'ทั้งสาขา';
+    document.querySelectorAll('.lg-a').forEach((n) => { n.textContent = mName(A.k); });
+    document.querySelectorAll('.lg-b').forEach((n) => { n.textContent = mName(B.k); });
+    monthTable(A, B); monthTrend(base);
+    pairBars('c-mtype', cmpItems(ra, rb, A, B, (j) => j.tp, (k) => TN[k], 3), A, B);
+    pairBars('c-mtb', cmpItems(ra, rb, A, B, (j) => j.tb, (k) => TBN[k], 3), A, B);
+    monthTeams(ra, rb, A, B);
+  }
+
+  // ----- analysis set -----
+  function zoneCounts(rows) { const m = new Map(); rows.forEach((j) => { if (!j.zone) return; const k = j.tb + '|' + j.zone; const o = m.get(k) || { k, z: j.zone, tb: j.tb, t: 0, o: 0 }; o.t++; if (!j.done) o.o++; m.set(k, o); }); return m; }
+  function insights() {
+    const base = baseSel(); const ra = inMonth(base, mState.a), rb = inMonth(base, mState.b);
+    const A = mStats(ra, mState.a), B = mStats(rb, mState.b); const out = [];
+    const nA = mName(A.k), nB = mName(B.k);
+    // 1 volume
+    const v = chg(A.pd, B.pd);
+    out.push({ key: 'vol', lvl: v > .15 ? 'bad' : v < -.15 ? 'ok' : 'mute', title: 'ปริมาณงานต่อวัน', big: A.pd.toFixed(1) + ' งาน/วัน', sub: (B.t ? pctChg(v) + ' จาก ' + nB + ' (' + B.pd.toFixed(1) + ')' : 'ไม่มีข้อมูลเดือนเทียบ'),
+      text: v > .15 ? 'งานเพิ่มขึ้นชัดเจน ควรตรวจว่าเกิดจากพื้นที่หรือประเภทงานใด (ดูการ์ดถัดไป) และเตรียมกำลังชุดซ่อมให้พอ' : v < -.15 ? 'งานลดลง ถ้าเป็นผลจากการซ่อมเชิงป้องกันหรือลดแรงดัน ควรบันทึกเป็นผลงาน' : 'ปริมาณงานใกล้เคียงเดิม', act: 'ทบทวนกำลังคนและวัสดุสำรองตามปริมาณงานต่อวัน' });
+    // 2 closure + backlog from older months
+    const older = base.filter((j) => !j.done && mKey(j.day) < A.k).length;
+    const dr = A.rate - B.rate;
+    out.push({ key: 'close', lvl: A.rate < .7 ? 'bad' : A.rate < .85 ? 'warn' : 'ok', title: 'อัตราปิดงาน', big: pct(A.rate), sub: B.t ? ppChg(dr) + ' จาก ' + nB : '',
+      text: 'งานของ ' + nA + ' ยังไม่ปิด ' + fmt(A.o) + ' งาน' + (older ? ' และยังมีงานค้างจากเดือนก่อนหน้า ' + fmt(older) + ' งาน' : '') + ' คิดจากงานที่อายุเกิน 3 วัน เดือนก่อนมีเวลาปิดงานนานกว่าจึงมักสูงกว่า จะเทียบได้เป็นธรรมเมื่อกรอกวันที่ดำเนินการซ่อมครบ', act: older ? 'ให้ทุกทีมยืนยันสถานะงานค้างจากเดือนก่อนให้ครบภายในสัปดาห์นี้' : 'รักษาการปิดงานในทะเบียนภายในวันเดียวกับที่ซ่อมเสร็จ' });
+    // 3 tambon increase
+    const tbi = cmpItems(ra, rb, A, B, (j) => j.tb, (k) => TBN[k]).filter((x) => x.ta >= 8 && x.tb >= 3).map((x) => ({ ...x, c: chg(x.a, x.b) })).sort((a, b) => b.c - a.c);
+    const up = tbi.filter((x) => x.c > .2).slice(0, 3);
+    out.push({ key: 'tb', lvl: up.length ? 'warn' : 'ok', title: 'ตำบลที่งานเพิ่มขึ้น', big: up.length ? up[0].label : 'ไม่มี', sub: up.length ? pctChg(up[0].c) + ' ต่อวัน' : 'ไม่มีตำบลที่เพิ่มเกิน 20%',
+      list: up.map((x) => 'ต.' + x.label + ' ' + x.a.toFixed(1) + '/วัน (' + pctChg(x.c) + ')'), text: up.length ? 'เทียบเป็นค่าเฉลี่ยต่อวัน เฉพาะตำบลที่มีงานตั้งแต่ 8 งานขึ้นไป' : '', act: up.length ? 'ให้นายช่างพื้นที่ตรวจแรงดันและสภาพท่อในตำบลที่เพิ่มขึ้น' : '' });
+    // 4 new hotspots & chronic
+    const za = zoneCounts(ra), zb = zoneCounts(rb);
+    const fresh = [...za.values()].filter((z) => z.t >= 3 && (zb.get(z.k)?.t || 0) <= 1).sort((a, b) => b.t - a.t);
+    const chronic = [...za.values()].filter((z) => z.t >= 3 && (zb.get(z.k)?.t || 0) >= 3).sort((a, b) => (b.t + (zb.get(b.k)?.t || 0)) - (a.t + (zb.get(a.k)?.t || 0)));
+    out.push({ key: 'new', lvl: fresh.length ? 'warn' : 'ok', title: 'จุดเสี่ยงใหม่ (หมู่/ซอย)', big: fmt(fresh.length) + ' จุด', sub: 'แจ้ง ≥3 งานใน ' + nA + ' แต่ไม่เกิน 1 งานใน ' + nB,
+      list: fresh.slice(0, 5).map((z) => z.z + ' ต.' + TBN[z.tb] + ' · ' + z.t + ' งาน'), act: fresh.length ? 'ออกสำรวจหาจุดรั่วและตรวจแรงดันกลางคืนในจุดใหม่' : '' });
+    out.push({ key: 'chronic', lvl: chronic.length ? 'bad' : 'ok', title: 'จุดเรื้อรัง', big: fmt(chronic.length) + ' จุด', sub: 'แจ้ง ≥3 งานทั้ง ' + nA + ' และ ' + nB,
+      list: chronic.slice(0, 5).map((z) => z.z + ' ต.' + TBN[z.tb] + ' · ' + z.t + ' / ' + (zb.get(z.k)?.t || 0) + ' งาน'), text: chronic.length ? 'ซ่อมจุดแล้วยังเกิดซ้ำ บ่งชี้ปัญหาโครงสร้างท่อหรือแรงดัน' : '', act: chronic.length ? 'พิจารณาเปลี่ยนท่อช่วงสั้นหรือติดตั้งวาล์วลดแรงดัน และบรรจุในแผนงบประมาณ' : '' });
+    // 5 pareto
+    const allZ = [...za.values()].sort((a, b) => b.t - a.t); const zt = allZ.reduce((s, z) => s + z.t, 0);
+    if (allZ.length >= 5) { const n20 = Math.max(1, Math.round(allZ.length * .2)); const sh = allZ.slice(0, n20).reduce((s, z) => s + z.t, 0) / zt;
+      out.push({ key: 'pareto', lvl: sh > .5 ? 'warn' : 'mute', title: 'การกระจุกตัวของงาน', big: pct(sh), sub: 'ของงาน มาจาก 20% ของหมู่/ซอย (' + n20 + ' จาก ' + allZ.length + ' จุด)', text: sh > .5 ? 'งานกระจุกในพื้นที่ไม่กี่จุด การแก้เชิงพื้นที่จะลดงานได้มาก' : 'งานกระจายหลายพื้นที่', act: sh > .5 ? 'จัดลำดับจุดที่มีงานมากที่สุด 5 อันดับแรกเข้าแผนแก้ไขรายเดือน' : '' }); }
+    // 6 type surge
+    const tyi = cmpItems(ra, rb, A, B, (j) => j.tp, (k) => TN[k]).filter((x) => x.ta >= 8 && x.tb >= 5).map((x) => ({ ...x, c: chg(x.a, x.b) })).sort((a, b) => b.c - a.c);
+    if (tyi.length) { const t0 = tyi[0]; out.push({ key: 'type', lvl: t0.c > .25 ? 'warn' : 'mute', title: 'ประเภทงานที่เปลี่ยนมากที่สุด', big: t0.label, sub: pctChg(t0.c) + ' ต่อวัน (' + t0.a.toFixed(1) + ' จาก ' + t0.b.toFixed(1) + ')', list: tyi.slice(1, 4).map((x) => x.label + ' ' + pctChg(x.c)), act: t0.label.includes('น้ำไม่ไหล') || t0.label.includes('ขุ่น') ? 'ประสานงานผลิตตรวจแรงดันจ่ายและคุณภาพน้ำ' : 'ตรวจสาเหตุหลักของประเภทงานที่เพิ่มขึ้น' }); }
+    // 7 teams
+    const tmi = cmpItems(ra, rb, A, B, (j) => j.tm, (k) => TMN[k]).filter((x) => x.ta >= 10).sort((a, b) => a.ra - b.ra);
+    if (tmi.length) { const w = tmi[0]; out.push({ key: 'team', lvl: w.ra < .7 ? 'bad' : 'warn', title: 'ทีมที่ต้องติดตาม', big: w.label, sub: 'ปิดงาน ' + pct(w.ra) + (w.tb ? ' (' + ppChg(w.ra - w.rb) + ')' : ''), list: tmi.map((x) => x.label + ' ปิด ' + pct(x.ra) + ' · ค้าง >7 วัน ' + x.o7a), act: 'ประชุมติดตามรายสัปดาห์กับทีมที่อัตราปิดงานต่ำสุด' }); }
+    // 8 proactive
+    const pa = A.t ? A.pro / A.t : 0, pb = B.t ? B.pro / B.t : 0;
+    out.push({ key: 'pro', lvl: pa < .15 ? 'warn' : 'ok', title: 'งานเชิงรุก (ALC/สำรวจ/DPD)', big: pct(pa), sub: B.t ? ppChg(pa - pb) + ' จาก ' + nB : '', text: 'สัดส่วนท่อรั่วที่ กปภ. พบเองก่อนผู้ใช้น้ำแจ้ง ยิ่งสูงยิ่งดีต่อการควบคุมน้ำสูญเสีย', act: pa < .15 ? 'เพิ่มรอบสำรวจหาท่อรั่ว (ALC) ใน DMA ที่น้ำสูญเสียสูง' : 'รักษารอบสำรวจหาท่อรั่วอย่างต่อเนื่อง' });
+    // 9 weekday
+    const wd = [0, 0, 0, 0, 0, 0, 0], wn = [0, 0, 0, 0, 0, 0, 0];
+    for (let d = A.sp.a; d <= A.sp.b; d++) wn[dOf(d).getUTCDay()]++;
+    ra.forEach((j) => { wd[dOf(j.day).getUTCDay()]++; });
+    const wavg = wd.map((x, i) => (wn[i] ? x / wn[i] : 0)); const wmax = wavg.indexOf(Math.max(...wavg));
+    out.push({ key: 'wd', lvl: 'mute', title: 'วันที่งานเข้ามากที่สุด', big: 'วัน' + ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'][wmax], sub: wavg[wmax].toFixed(1) + ' งาน/วัน (เฉลี่ย ' + A.pd.toFixed(1) + ')', wd: wavg, act: 'จัดเวรและชุดซ่อมสำรองให้สอดคล้องกับวันที่งานเข้ามาก' });
+    // 10 data quality
+    const noLoc = ra.filter((j) => !j.zone).length, noCh = ra.filter((j) => j.ch === '-').length, fix = ra.filter((j) => j.fix != null).length, pipeT = ra.filter((j) => j.pipe).length;
+    const q = ra.length ? 1 - (noLoc + noCh) / (2 * ra.length) : 1;
+    out.push({ key: 'dq', lvl: q < .85 ? 'warn' : 'ok', title: 'ความครบถ้วนของข้อมูล', big: pct(q), sub: nA,
+      list: ['ไม่ระบุหมู่/ซอย ' + fmt(noLoc) + ' งาน', 'ไม่ระบุช่องทาง ' + fmt(noCh) + ' งาน', 'กรอกวันที่ดำเนินการซ่อม ' + fmt(fix) + ' งาน (' + pct(ra.length ? fix / ra.length : 0) + ')', 'กรอกชนิดท่อ ' + fmt(pipeT) + ' งาน (' + pct(ra.length ? pipeT / ra.length : 0) + ')'],
+      text: 'ถ้ากรอกวันที่ดำเนินการซ่อมครบ จะวัด "เวลาซ่อมเฉลี่ย" ได้จริง', act: 'กำชับผู้บันทึกให้กรอกหมู่/ซอย วันที่ซ่อม ชนิดและขนาดท่อทุกงาน' });
+    // repair time if enough
+    const fx = ra.filter((j) => j.fix != null && j.fix >= j.day);
+    if (fx.length >= 10) { const avg = fx.reduce((s, j) => s + (j.fix - j.day), 0) / fx.length; out.splice(2, 0, { key: 'mttr', lvl: avg > 2 ? 'warn' : 'ok', title: 'เวลาซ่อมเฉลี่ย', big: avg.toFixed(1) + ' วัน', sub: 'จาก ' + fmt(fx.length) + ' งานที่กรอกวันที่ซ่อม', act: 'ติดตามงานที่ใช้เวลาเกินมาตรฐาน' }); }
+    return { A, B, out };
+  }
+
+  function weekdayChart(box, vals) {
+    const W = box.clientWidth || 260; const H = 120, m = { l: 4, r: 4, t: 16, b: 20 }; const s = svgBox(box, W, H);
+    const order = [1, 2, 3, 4, 5, 6, 0]; const mx = Math.max(...vals, .1); const bw = (W - m.l - m.r) / 7;
+    order.forEach((d, i) => { const h = vals[d] / mx * (H - m.t - m.b); const x = m.l + i * bw + bw * .2;
+      s.append(sv('rect', { x, y: H - m.b - h, width: bw * .6, height: h, rx: 3, style: 'fill:' + (vals[d] === mx ? 'var(--brand)' : 'var(--cmp-b)') }));
+      s.append(sv('text', { x: x + bw * .3, y: H - m.b - h - 4, 'text-anchor': 'middle', 'font-size': 11, style: 'fill:var(--muted)' }, vals[d].toFixed(1)));
+      s.append(sv('text', { x: x + bw * .3, y: H - 5, 'text-anchor': 'middle', 'font-size': 11.5, style: 'fill:var(--ink)' }, WD[d])); });
+  }
+
+  let lastIns = null;
+  function insightTab() {
+    fillMonthSel('i-a', mState.a); fillMonthSel('i-b', mState.b);
+    const r = insights(); lastIns = r;
+    $('i-scope').textContent = ([state.team ? 'ทีม ' + TMN[state.team] : '', state.tb ? 'ต.' + TBN[state.tb] : ''].filter(Boolean).join(' ') || 'ทั้งสาขา') + ' · ' + mName(r.A.k) + ' (' + spanNote(r.A) + ') เทียบ ' + mName(r.B.k);
+    const ex = $('i-exec'); ex.replaceChildren();
+    const key = r.out.filter((x) => x.lvl === 'bad' || x.lvl === 'warn').slice(0, 4);
+    ex.appendChild(el('h2', {}, 'สรุปสำหรับผู้บริหาร'));
+    const ul = el('ul');
+    (key.length ? key : r.out.slice(0, 3)).forEach((x) => { const li = el('li'); li.appendChild(el('b', {}, x.title + ': ')); li.appendChild(document.createTextNode(x.big + (x.sub ? ' — ' + x.sub : ''))); if (x.act) { li.appendChild(el('br')); li.appendChild(el('span', { class: 'act' }, 'ข้อเสนอ: ' + x.act)); } ul.appendChild(li); });
+    ex.appendChild(ul);
+    const grid = $('i-grid'); grid.replaceChildren();
+    r.out.forEach((x) => {
+      const c = el('article', { class: 'icard ' + x.lvl });
+      c.appendChild(el('h3', {}, x.title));
+      c.appendChild(el('div', { class: 'ibig' }, x.big));
+      if (x.sub) c.appendChild(el('div', { class: 'isub' }, x.sub));
+      if (x.list && x.list.length) { const l = el('ul', { class: 'ilist' }); x.list.forEach((t) => l.appendChild(el('li', {}, t))); c.appendChild(l); }
+      if (x.wd) { const b = el('div', { class: 'chart' }); b.style.minHeight = '120px'; c.appendChild(b); requestAnimationFrame(() => weekdayChart(b, x.wd)); }
+      if (x.text) c.appendChild(el('p', { class: 'itext' }, x.text));
+      if (x.act) c.appendChild(el('p', { class: 'iact' }, 'ข้อเสนอ: ' + x.act));
+      grid.appendChild(c);
+    });
+  }
+
+  function insightText() {
+    const r = lastIns || insights(); const L = [];
+    L.push('📊 บทวิเคราะห์งานซ่อมท่อ กปภ.สาขากระบี่');
+    L.push(mName(r.A.k) + ' (' + spanNote(r.A) + ') เทียบ ' + mName(r.B.k));
+    const scope = [state.team ? 'ทีม ' + TMN[state.team] : '', state.tb ? 'ต.' + TBN[state.tb] : ''].filter(Boolean).join(' '); if (scope) L.push('เฉพาะ ' + scope);
+    L.push('');
+    r.out.forEach((x) => { L.push('• ' + x.title + ': ' + x.big + (x.sub ? ' (' + x.sub + ')' : '')); (x.list || []).slice(0, 3).forEach((t) => L.push('   - ' + t)); if (x.act && (x.lvl === 'bad' || x.lvl === 'warn')) L.push('   ➜ ' + x.act); });
+    L.push(''); L.push('⚠️ งานที่ซ่อมแล้วเสร็จ ขอให้ปิดสถานะในทะเบียนภายในวันเดียวกัน และกรอกวันที่ดำเนินการซ่อมทุกงาน');
+    if (/^https?:/.test(location.href)) { L.push(''); L.push('ดูรายละเอียด: ' + location.href.split('#')[0] + '#insight'); }
+    return L.join('\n');
+  }
+  $('i-share').addEventListener('click', () => { $('sum-text').value = insightText(); $('sum-ok').textContent = ''; const dg = $('sum-dlg'); if (dg.showModal) dg.showModal(); else dg.setAttribute('open', ''); });
+
   function render() {
     syncFilters();
     const rows = sel();
@@ -839,6 +1163,8 @@ const boot = (SRC) => {
     if (tab === 'hot') hotTab(rows);
     if (tab === 'open') openTabs(rows);
     if (tab === 'plan') slaTable(rows);
+    if (tab === 'month') monthTab();
+    if (tab === 'insight') insightTab();
   }
   let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 120); });
   const h = (location.hash || '').slice(1);
@@ -866,9 +1192,9 @@ function parseDate(s, prevMonth) {
   s = String(s || '').trim();
   let m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
   if (m) { let y = +m[3]; if (y > 2400) y -= 543; return Date.UTC(y, +m[2] - 1, +m[1]) / 864e5; }
-  m = s.match(/^(\d{1,2})\s*([^\d]+?)\s*(\d{4})/);
+  m = s.match(/^(\d{1,2})\s*([^\d]+?)\s*(\d{4}|\d{2})(?!\d)/);
   if (!m) return null;
-  let y = +m[3]; if (y > 2400) y -= 543;
+  let y = +m[3]; if (y < 100) y += 2500; if (y > 2400) y -= 543;
   const key = m[2].replace(/[.\s]/g, '');
   let mo = MKEY.indexOf(key);
   if (mo < 0) mo = prevMonth != null ? prevMonth : -1;
@@ -900,8 +1226,9 @@ function zoneOf(tb, road, moo) {
   if (mooOk) return 'ม.' + mooOk;
   return rn;
 }
-function fromCSV(text) {
-  const rows = parseCSV(text.replace(/^﻿/, ''));
+function fromCSV(text) { return fromRows(parseCSV(text.replace(/^﻿/, ''))); }
+function fromRows(rows) {
+  rows = rows.slice();
   const H = rows.shift().map((h) => h.trim());
   const ix = (n) => H.indexOf(n);
   const need = ['received', 'job_id', 'topic', 'tambon', 'team', 'status'];
@@ -910,10 +1237,11 @@ function fromCSV(text) {
   const TBR = {}; Object.entries(TBN).forEach(([k, v]) => { TBR[v] = k; });
   const CHR = {}; Object.entries(SNAP.CHN).forEach(([k, v]) => { CHR[v.toLowerCase()] = k; });
   const g = (r, n) => (ix(n) >= 0 ? r[ix(n)] || '' : '');
-  let prevM = null, prevD = null, n = 0;
+  let prevM = null, prevD = null, n = 0, nr = 0;
   const jobs = [];
   rows.forEach((r) => {
     const topic = clean(g(r, 'topic')); if (!topic) return;
+    if (/ไม่ใช่งานซ่อม/.test(g(r, 'status'))) { nr++; return; }
     let d = parseDate(g(r, 'received'), prevM);
     if (d == null) d = prevD; if (d == null) return;
     prevD = d; prevM = new Date(d * 864e5).getUTCMonth();
@@ -927,10 +1255,10 @@ function fromCSV(text) {
     const idm = code.match(/(\d+)\s*$/);
     const road = clean(g(r, 'road')), moo = clean(g(r, 'moo')).replace(/^-$/, '');
     const zone = zoneOf(tb, road, moo);
-    jobs.push({ id: idm ? +idm[1] : n, code: code || null, day: d, tp, tm, tb, ch, done: /แล้วเสร็จ/.test(g(r, 'status')), rep: !!clean(g(r, 'repeat')), zone, vill: zone.startsWith('มบ.') ? zone : '', third: '', plan: false, loc: road && road !== '-' ? roadNorm(road) : (moo ? 'ม.' + moo.replace(/^ม\.?\s*/, '') : '') });
+    jobs.push({ id: idm ? +idm[1] : n, code: code || null, day: d, tp, tm, tb, ch, done: /แล้วเสร็จ/.test(g(r, 'status')), rep: !!clean(g(r, 'repeat')), zone, vill: zone.startsWith('มบ.') ? zone : '', third: '', plan: false, loc: road && road !== '-' ? roadNorm(road) : (moo ? 'ม.' + moo.replace(/^ม\.?\s*/, '') : ''), fix: parseDate(g(r, 'repaired'), null), pipe: clean(g(r, 'pipe_type')) });
   });
   if (!jobs.length) throw new Error('ไม่มีแถวข้อมูล');
-  return { jobs, TN, TBN, TM, CHN, ref: bkkToday(), live: true };
+  return { jobs, TN, TBN, TM, CHN, ref: bkkToday(), live: true, nr };
 }
 function fromSnap() {
   const base = Date.UTC(2026, 9, 0) / 864e5;
@@ -938,6 +1266,18 @@ function fromSnap() {
   return { jobs, TN: SNAP.TN, TBN: SNAP.TBN, TM: SNAP.TM, CHN: SNAP.CHN, live: false };
 }
 const TMF = (d) => { const x = new Date(d * 864e5); return x.getUTCDate() + ' ' + TMS[x.getUTCMonth()] + ' ' + (x.getUTCFullYear() + 543); };
+const SHEET_ID = '1u2rAybLlPnjXrsGrvW_GF_NQZa9XihbtUq21xLVQyEs';
+function gvizRows() {
+  return new Promise((res, rej) => {
+    const cb = '__kb' + Date.now(); const sc = document.createElement('script');
+    const done = () => { clearTimeout(to); try { delete window[cb]; } catch (e) {} sc.remove(); };
+    const to = setTimeout(() => { done(); rej(new Error('gviz timeout')); }, 15000);
+    window[cb] = (r) => { done(); if (!r || r.status === 'error' || !r.table) return rej(new Error('gviz error')); const t = r.table; const H = t.cols.map((c) => c.label || c.id); res([H, ...t.rows.map((x) => (x.c || []).map((c) => (c ? (c.f != null ? String(c.f) : c.v == null ? '' : String(c.v)) : '')))]); };
+    sc.onerror = () => { done(); rej(new Error('gviz load')); };
+    sc.src = 'https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?sheet=public&headers=1&tqx=responseHandler:' + cb + '&t=' + Date.now();
+    document.head.appendChild(sc);
+  });
+}
 async function load() {
   const st = document.getElementById('live-state'), asof = document.getElementById('asof');
   st.textContent = 'กำลังโหลด…';
@@ -949,11 +1289,14 @@ async function load() {
     ]);
     if (!res.ok) throw new Error('HTTP ' + res.status);
     src = fromCSV(await res.text());
-  } catch (e) { err = e; src = fromSnap(); }
+  } catch (e) {
+    err = e;
+    try { src = fromRows(await gvizRows()); err = null; } catch (e2) { console.warn('gviz failed:', e2); src = fromSnap(); }
+  }
   const last = Math.max(...src.jobs.map((j) => j.day));
   const now = new Date(); const hm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
   if (src.live) {
-    asof.textContent = 'ข้อมูลรับแจ้งถึง ' + TMF(last) + ' · ' + src.jobs.length.toLocaleString('th-TH') + ' งาน';
+    asof.textContent = 'ข้อมูลรับแจ้งถึง ' + TMF(last) + ' · ' + src.jobs.length.toLocaleString('th-TH') + ' งาน' + (src.nr ? ' (ไม่นับงานที่ไม่ใช่งานซ่อม ' + src.nr + ' งาน)' : '');
     st.replaceChildren(Object.assign(document.createElement('span'), { className: 'dot' }), ' ออนไลน์ · โหลดเมื่อ ' + hm + ' น.');
   } else {
     asof.textContent = 'ข้อมูลสำรอง ณ 27 ต.ค. 2569 (ดึงข้อมูลออนไลน์ไม่สำเร็จ)';
